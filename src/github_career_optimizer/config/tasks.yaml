@@ -1,0 +1,71 @@
+---
+github_data_collection:
+  description: Perform comprehensive data extraction for GitHub user {github_username}.
+    Collect profile information, repository list, commit statistics, contribution
+    patterns, technology usage, collaboration indicators, and project metrics. Extract
+    repository README files, analyze commit patterns, identify most starred/forked
+    projects, and gather data on issues and pull requests.
+  expected_output: 'A detailed data report containing: GitHub profile overview, complete
+    repository inventory with stats (stars, forks, languages, last activity), commit
+    patterns and frequency, contribution timeline, technology stack identification,
+    collaboration metrics, project complexity indicators, and raw data for further
+    analysis.'
+  agent: github_data_collector
+repository_quality_assessment:
+  description: Analyze repository quality, documentation standards, code organization,
+    and project completeness. Evaluate README quality, code structure, commit message
+    quality, testing practices, CI/CD implementation, dependency management, and overall
+    project professionalism. Identify best practices and areas needing improvement.
+  expected_output: 'Repository Quality Assessment Report including: quality scores
+    for each repository, documentation analysis, code organization evaluation, testing
+    and CI/CD assessment, commit message quality review, dependency and security analysis,
+    best practice compliance, and specific quality improvement recommendations.'
+  agent: repository_quality_analyzer
+  context:
+  - github_data_collection
+technology_stack_analysis:
+  description: Analyze the developer's technology stack, identify skill gaps, and
+    assess technical breadth and depth. Map programming languages, frameworks, tools,
+    and domains against current market demands. Research emerging technologies and
+    identify growth opportunities for target roles (software engineering, full-stack,
+    backend, AI/ML).
+  expected_output: 'Technology Stack Analysis Report containing: current technology
+    inventory, skill level assessment for each technology, market demand analysis,
+    skill gap identification for target roles, emerging technology recommendations,
+    learning roadmap for skill development, and competitive positioning analysis.'
+  agent: technology_stack_evaluator
+  context:
+  - github_data_collection
+  - repository_quality_assessment
+recruiter_readiness_evaluation:
+  description: Evaluate the GitHub profile from recruiter and hiring manager perspectives.
+    Generate comprehensive recruiter readiness scores, assess competitiveness for
+    different engineering roles, identify strengths and weaknesses, and determine
+    how attractive the profile is to potential employers. Focus on what recruiters
+    actually look for when sourcing candidates.
+  expected_output: 'Recruiter Readiness Report including: overall recruiter readiness
+    score (0-100), role-specific competitiveness scores (software engineering, full-stack,
+    backend, AI/ML), strengths and weaknesses analysis, hiring manager perspective
+    assessment, comparison to market standards, and specific areas impacting recruiter
+    interest.'
+  agent: recruiter_assessment_specialist
+  context:
+  - github_data_collection
+  - repository_quality_assessment
+  - technology_stack_analysis
+profile_improvement_plan:
+  description: Create a comprehensive, actionable improvement plan with specific recommendations,
+    project suggestions, repository enhancements, and a prioritized roadmap. Generate
+    concrete next steps for maximizing recruiter appeal and GitHub profile strength.
+    Provide detailed guidance on implementation timelines and expected impact.
+  expected_output: 'Complete Profile Improvement Roadmap including: prioritized action
+    items with timelines, specific project recommendations to build, repository enhancement
+    suggestions, README improvement templates, skill development plan, timeline for
+    implementation, expected impact analysis, and measurable goals for tracking progress.
+    Include both quick wins and long-term strategic improvements.'
+  agent: profile_improvement_strategist
+  context:
+  - github_data_collection
+  - repository_quality_assessment
+  - technology_stack_analysis
+  - recruiter_readiness_evaluation
